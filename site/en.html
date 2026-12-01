@@ -8,6 +8,9 @@
 .supLink{display:block;margin:8px auto;max-width:280px;padding:10px 14px;border:3px solid var(--ink);border-radius:14px;background:var(--sun);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
 .supLink:hover{transform:translate(-1px,-1px)}
 button.supBtn{background:var(--sun)}
+.mgRow{text-align:right;margin-top:14px}
+a.mgLink{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;font:700 13px/1 inherit;color:#6b6781;background:rgba(255,255,255,.7);border:2px solid #b9b5c8;border-radius:999px;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a.mgLink:hover{color:#1f1b2e;border-color:#6b6781}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#231C33"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="スイーパー">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SWEEP TOGETHER</title>
@@ -226,7 +229,7 @@ button.ghost { background: var(--paper); font-size: 12px; padding: 4px 10px; }
         <div class="netrow"><button type="button" id="btnSolo">SOLO</button><button type="button" id="btnHost">Create room</button></div>
         <div class="netrow"><input id="codeIn" maxlength="4" placeholder="Room code" aria-label="Room code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="go"><button type="button" id="btnJoin">Join room</button></div>
         <div class="netrow"><button type="button" id="btnHow" class="ghost">❓ How to play</button><button type="button" id="supportBtn" class="ghost supBtn">☕ Support</button></div>
-        <div class="lab" id="netMsg"></div>
+        <div class="lab" id="netMsg"></div><div class="mgRow"><a class="mgLink" href="https://kei-tatezaki.github.io/testplay-bu/?ref=sweep" target="_blank" rel="noopener" tabindex="-1" draggable="false">More games ▶</a></div>
       </div>
     </div>
     <div id="supportPanel" hidden><div class="card"><div class="supTitle">Thanks for playing!</div><p>This game is free. If you enjoyed it, a small tip helps me make the next one.</p><a class="supLink" href="https://tazarosu.itch.io/sweep-together" target="_blank" rel="noopener">Tip on itch.io</a><a class="supLink" href="https://ko-fi.com/tazarosu" target="_blank" rel="noopener">Support on Ko-fi</a><a class="supLink" href="https://note.com/tazarosu/n/n5f7079a7524d" target="_blank" rel="noopener">Tip on note</a><div class="netrow"><button type="button" id="supClose" class="ghost">Close</button></div></div></div>
@@ -261,7 +264,7 @@ button.ghost { background: var(--paper); font-size: 12px; padding: 4px 10px; }
       <div class="card">
         <h2 id="rTitle">EVERYONE MADE IT!</h2>
         <table id="rank"></table>
-        <button type="button" class="supBtn">☕ Support</button><button id="btnAgain" type="button">Next stage</button>
+        <button type="button" class="supBtn">☕ Support</button><button id="btnAgain" type="button">Next stage</button><div class="mgRow"><a class="mgLink" href="https://kei-tatezaki.github.io/testplay-bu/?ref=sweep" target="_blank" rel="noopener" tabindex="-1" draggable="false">More games ▶</a></div>
       </div>
     </div>
   </div>
@@ -3997,5 +4000,8 @@ three/build/three.module.js:
 document.querySelectorAll('.supBtn').forEach(function(b){b.addEventListener('pointerdown',function(e){e.stopPropagation();});b.addEventListener('click',function(e){show(true,e);});});
 document.getElementById('supClose').addEventListener('click',function(e){show(false,e);});
 P.addEventListener('pointerdown',function(e){e.stopPropagation();if(e.target===P)show(false);});
-addEventListener('keydown',function(e){if(!P.hidden){e.stopImmediatePropagation();if(e.code==='Escape')show(false);}},true);})();</script></body>
+addEventListener('keydown',function(e){if(!P.hidden){e.stopImmediatePropagation();if(e.code==='Escape')show(false);}},true);})();</script><script>(function(){var ev=['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','touchmove','click','dblclick','keydown','keyup','contextmenu'];
+document.querySelectorAll('a.mgLink').forEach(function(a){ev.forEach(function(n){a.addEventListener(n,function(e){e.stopPropagation()},{passive:true})});
+a.addEventListener('mousedown',function(e){e.preventDefault()});
+a.addEventListener('click',function(e){var w=null;try{w=window.open(a.href,'_blank')}catch(x){}if(w){try{w.opener=null}catch(x){}e.preventDefault()}})})})();</script></body>
 </html>

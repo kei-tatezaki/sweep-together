@@ -8,6 +8,9 @@
 .supLink{display:block;margin:8px auto;max-width:280px;padding:10px 14px;border:3px solid var(--ink);border-radius:14px;background:var(--sun);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
 .supLink:hover{transform:translate(-1px,-1px)}
 button.supBtn{background:var(--sun)}
+.mgRow{text-align:right;margin-top:14px}
+a.mgLink{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;font:700 13px/1 inherit;color:#6b6781;background:rgba(255,255,255,.7);border:2px solid #b9b5c8;border-radius:999px;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a.mgLink:hover{color:#1f1b2e;border-color:#6b6781}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#231C33"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="スイーパー">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>みんなでスイーパー</title>
@@ -225,7 +228,7 @@ button.ghost { background: var(--paper); font-size: 12px; padding: 4px 10px; }
         <div class="netrow"><button type="button" id="btnSolo">ひとりで遊ぶ</button><button type="button" id="btnHost">部屋を作る</button></div>
         <div class="netrow"><input id="codeIn" maxlength="4" placeholder="部屋コード" aria-label="部屋コード" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="go"><button type="button" id="btnJoin">部屋に入る</button></div>
         <div class="netrow"><button type="button" id="btnHow" class="ghost">❓ あそびかた</button><button type="button" id="supportBtn" class="ghost supBtn">☕ 応援する</button></div>
-        <div class="lab" id="netMsg"></div>
+        <div class="lab" id="netMsg"></div><div class="mgRow"><a class="mgLink" href="https://kei-tatezaki.github.io/testplay-bu/?ref=sweep" target="_blank" rel="noopener" tabindex="-1" draggable="false">ほかの人のゲーム ▶</a></div>
       </div>
     </div>
     <div id="supportPanel" hidden><div class="card"><div class="supTitle">応援してくれるとうれしい！</div><p>このゲームは無料です。気に入ったら、投げ銭で応援してもらえると次のゲームを作る力になります。</p><a class="supLink" href="https://tazarosu.itch.io/sweep-together" target="_blank" rel="noopener">itch.io で投げ銭</a><a class="supLink" href="https://ko-fi.com/tazarosu" target="_blank" rel="noopener">Ko-fi で応援</a><a class="supLink" href="https://note.com/tazarosu/n/n5f7079a7524d" target="_blank" rel="noopener">note で応援（チップ）</a><div class="netrow"><button type="button" id="supClose" class="ghost">とじる</button></div></div></div>
@@ -260,7 +263,7 @@ button.ghost { background: var(--paper); font-size: 12px; padding: 4px 10px; }
       <div class="card">
         <h2 id="rTitle">全員わたった！</h2>
         <table id="rank"></table>
-        <button type="button" class="supBtn">☕ 応援する</button><button id="btnAgain" type="button">次のステージへ</button>
+        <button type="button" class="supBtn">☕ 応援する</button><button id="btnAgain" type="button">次のステージへ</button><div class="mgRow"><a class="mgLink" href="https://kei-tatezaki.github.io/testplay-bu/?ref=sweep" target="_blank" rel="noopener" tabindex="-1" draggable="false">ほかの人のゲーム ▶</a></div>
       </div>
     </div>
   </div>
@@ -3996,5 +3999,8 @@ three/build/three.module.js:
 document.querySelectorAll('.supBtn').forEach(function(b){b.addEventListener('pointerdown',function(e){e.stopPropagation();});b.addEventListener('click',function(e){show(true,e);});});
 document.getElementById('supClose').addEventListener('click',function(e){show(false,e);});
 P.addEventListener('pointerdown',function(e){e.stopPropagation();if(e.target===P)show(false);});
-addEventListener('keydown',function(e){if(!P.hidden){e.stopImmediatePropagation();if(e.code==='Escape')show(false);}},true);})();</script></body>
+addEventListener('keydown',function(e){if(!P.hidden){e.stopImmediatePropagation();if(e.code==='Escape')show(false);}},true);})();</script><script>(function(){var ev=['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','touchmove','click','dblclick','keydown','keyup','contextmenu'];
+document.querySelectorAll('a.mgLink').forEach(function(a){ev.forEach(function(n){a.addEventListener(n,function(e){e.stopPropagation()},{passive:true})});
+a.addEventListener('mousedown',function(e){e.preventDefault()});
+a.addEventListener('click',function(e){var w=null;try{w=window.open(a.href,'_blank')}catch(x){}if(w){try{w.opener=null}catch(x){}e.preventDefault()}})})})();</script></body>
 </html>
